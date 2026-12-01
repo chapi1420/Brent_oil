@@ -26,7 +26,7 @@ class BrentOilModelAPI:
         self.app.run(debug=debug)
 
 if __name__ == '__main__':
-    model_path = '/home/nahomnadew/Desktop/10x/week10/Brent_oil/model.h5'  
-    scaler_path = '/home/nahomnadew/Desktop/10x/week10/Brent_oil/scaler.pkl'  
+    model_path = 'model.h5'  
+    scaler_path = 'scaler.pkl'  
     api = BrentOilModelAPI(model_path, scaler_path)
     api.run()

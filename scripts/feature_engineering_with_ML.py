@@ -79,8 +79,8 @@ class BrentOilFeatureEngineering:
 # Example Usage
 if __name__ == "__main__":
     feature_engineer = BrentOilFeatureEngineering(
-        "/home/nahomnadew/Desktop/10x/week10/Brent_oil/Data/Data/cleaned_BrentOilPrices.csv",
-        "/home/nahomnadew/Desktop/10x/week10/Brent_oil/Data/Data/processed_BrentOilPrices_ML.csv"
+        "Data/cleaned_BrentOilPrices.csv",
+        "Data/processed_BrentOilPrices_ML.csv"
     )
     
     # Run feature engineering pipeline

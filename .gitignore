@@ -1,4 +1,29 @@
+# Data and model files (tracked with DVC)
 /Data
-scripts/.env
 /scaler.pkl
 /model.h5
+
+# Secrets
+.env
+scripts/.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Files written by the tests
+/X_train.csv
+/X_test.csv
+/y_train.csv
+/y_test.csv
+test_brent_oil.csv
+processed_test_BrentOilPrices.csv
+
+# DVC internals and editors
+/.dvc/tmp
+.vscode/
+.idea/

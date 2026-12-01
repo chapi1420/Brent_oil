@@ -63,7 +63,7 @@ class BrentOilFeatureEngineering:
 
     def save_processed_data(self):
         """Save processed dataset to CSV"""
-        os.makedirs(os.path.dirname(self.output_path), exist_ok=True)  # Ensure directory exists
+        os.makedirs(os.path.dirname(self.output_path) or ".", exist_ok=True)  # Ensure directory exists
         self.df.to_csv(self.output_path)
         print(f"✅ Processed data saved to {self.output_path}")
 
@@ -74,8 +74,8 @@ class BrentOilFeatureEngineering:
 # Example Usage
 if __name__ == "__main__":
     feature_engineer = BrentOilFeatureEngineering(
-        "/home/nahomnadew/Desktop/10x/week10/Brent_oil/Data/Data/cleaned_BrentOilPrices.csv",
-        "/home/nahomnadew/Desktop/10x/week10/Brent_oil/Data/Data/processed_BrentOilPrices.csv"
+        "Data/cleaned_BrentOilPrices.csv",
+        "Data/processed_BrentOilPrices.csv"
     )
     
     # Run feature engineering pipeline

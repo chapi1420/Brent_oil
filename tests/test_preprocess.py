@@ -3,7 +3,7 @@ import pandas as pd
 from io import StringIO
 import os
 import sys
-sys.path.append(os.path.abspath('..'))  
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from  scripts.preprocess import BrentOilDataProcessor  
 
 class TestBrentOilDataProcessor(unittest.TestCase):
@@ -11,15 +11,16 @@ class TestBrentOilDataProcessor(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # Sample data for testing
-        cls.test_data = StringIO("""Date,Price
-        2022-01-01,80
-        2022-01-02,82
-        2022-01-03,81
-        2022-01-04,83
-        2022-01-05,85
-        2022-01-01,80  # Duplicate row
-        2022-01-06,NaN  # Missing value
-        """)
+        cls.test_data = StringIO(
+            "Date,Price\n"
+            "2022-01-01,80\n"
+            "2022-01-02,82\n"
+            "2022-01-03,81\n"
+            "2022-01-04,83\n"
+            "2022-01-05,85\n"
+            "2022-01-01,80\n"   # duplicate row
+            "2022-01-06,\n"     # missing price
+        )
         cls.file_path = 'test_brent_oil.csv'
         cls.df = pd.read_csv(cls.test_data, parse_dates=['Date'])
         cls.df.to_csv(cls.file_path, index=False)  # Save to a temporary CSV for testing
@@ -51,9 +52,19 @@ class TestBrentOilDataProcessor(unittest.TestCase):
 
     def test_get_clean_data(self):
         """Test if cleaned data is saved correctly."""
-        cleaned_df = self.processor.get_clean_data()
+        import tempfile
+        self.processor.preprocess_data()
+        output_path = os.path.join(tempfile.mkdtemp(), 'cleaned.csv')
+        cleaned_df = self.processor.get_clean_data(output_path)
         self.assertIsNotNone(cleaned_df)
         self.assertEqual(len(cleaned_df), 5)  # Should still have 5 rows after cleaning
+        self.assertTrue(os.path.exists(output_path))
+
+    def test_same_price_on_different_days_is_kept(self):
+        """Two different days with the same price are not duplicates."""
+        self.processor.df = pd.DataFrame({'Date': ['2022-02-01', '2022-02-02'], 'Price': [90, 90]})
+        self.processor.preprocess_data()
+        self.assertEqual(len(self.processor.df), 2)
 
 if __name__ == '__main__':
     unittest.main()

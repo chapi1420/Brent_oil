@@ -41,7 +41,7 @@ class BrentOilARIMA:
 
 # Example Usage
 if __name__ == "__main__":
-    arima_model = BrentOilARIMA("/home/nahomnadew/Desktop/10x/week10/Brent_oil/Data/Data/processed_BrentOilPrices.csv")
+    arima_model = BrentOilARIMA("Data/processed_BrentOilPrices.csv")
     
     # Run ARIMA pipeline
     arima_model.load_data()
