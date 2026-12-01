@@ -207,7 +207,7 @@ class BrentOilLSTM:
 # Example Usage
 if __name__ == "__main__":
     # ARIMA Model
-    arima_model = BrentOilARIMA("/home/nahomnadew/Desktop/10x/week10/Brent_oil/Data/Data/processed_BrentOilPrices.csv")
+    arima_model = BrentOilARIMA("Data/processed_BrentOilPrices.csv")
     
     # Run ARIMA pipeline
     arima_model.load_data()
@@ -216,7 +216,7 @@ if __name__ == "__main__":
     arima_forecast = arima_model.forecast(steps=30)
 
     # LSTM Model
-    lstm_model = BrentOilLSTM("/home/nahomnadew/Desktop/10x/week10/Brent_oil/Data/Data/processed_BrentOilPrices_ML.csv")
+    lstm_model = BrentOilLSTM("Data/processed_BrentOilPrices_ML.csv")
     
     # Run LSTM pipeline
     lstm_model.load_and_preprocess_data()

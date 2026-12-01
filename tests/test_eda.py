@@ -3,7 +3,7 @@ import sys
 import unittest
 import pandas as pd
 from io import StringIO
-sys.path.append(os.path.abspath(".."))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from scripts.eda import BrentOilEDA  
 
@@ -40,10 +40,13 @@ class TestBrentOilEDA(unittest.TestCase):
         """Test monthly average price calculation."""
         self.eda.monthly_average_price()  
         monthly_avg = self.eda.df.groupby([self.eda.df.index.year, self.eda.df.index.month])['Price'].mean()
-        self.assertEqual(monthly_avg.iloc[0], 80.0) 
+        self.assertAlmostEqual(monthly_avg.iloc[0], 82.2)  # mean of 80, 82, 81, 83, 85
 
     def test_price_volatility(self):
         """Test price volatility calculation."""
+        # The rolling window is 30 days, so use 40 days of data
+        dates = pd.date_range('2022-01-01', periods=40)
+        self.eda.df = pd.DataFrame({'Price': range(80, 120)}, index=dates)
         self.eda.price_volatility()
         self.assertIn('Rolling_Std', self.eda.df.columns)  # Check if the rolling std column is added
         self.assertFalse(self.eda.df['Rolling_Std'].isnull().all())  # Ensure there's no NaN in the rolling std

@@ -109,7 +109,7 @@ class BrentOilLSTM:
 
 # Example Usage
 if __name__ == "__main__":
-    lstm_model = BrentOilLSTM("/home/nahomnadew/Desktop/10x/week10/Brent_oil/Data/Data/processed_BrentOilPrices_ML.csv")
+    lstm_model = BrentOilLSTM("Data/processed_BrentOilPrices_ML.csv")
 
     # Run LSTM pipeline
     lstm_model.load_and_preprocess_data()

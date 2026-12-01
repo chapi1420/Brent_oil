@@ -31,7 +31,7 @@ class BrentOilEDA:
         # Plot
         plt.figure(figsize=(12, 6))
         sns.lineplot(data=monthly_avg, x='Date', y='Price', color='blue', linewidth=2)
-        plt.title("📈 Brent Oil Price Trend Over Time", fontsize=14)
+        plt.title("Brent Oil Price Trend Over Time", fontsize=14)
         plt.xlabel("Year")
         plt.ylabel("Oil Price (USD)")
         plt.grid(True)
@@ -43,7 +43,7 @@ class BrentOilEDA:
 
         plt.figure(figsize=(12, 6))
         sns.lineplot(x=self.df.index, y=self.df['Rolling_Std'], color='red')
-        plt.title("🔍 Oil Price Volatility Over Time (30-Day Rolling Std)")
+        plt.title("Oil Price Volatility Over Time (30-Day Rolling Std)")
         plt.xlabel("Year")
         plt.ylabel("Price Volatility")
         plt.grid(True)
@@ -53,7 +53,7 @@ class BrentOilEDA:
         """Show the distribution of oil prices."""
         plt.figure(figsize=(10, 5))
         sns.histplot(self.df['Price'], bins=50, kde=True, color='blue')
-        plt.title("⛽ Oil Price Distribution")
+        plt.title("Oil Price Distribution")
         plt.xlabel("Price (USD)")
         plt.ylabel("Frequency")
         plt.show()
@@ -73,7 +73,7 @@ class BrentOilEDA:
             if cp < len(self.df):  
                 plt.axvline(self.df.index[cp-1], color='blue', linestyle='dashed', linewidth=0.8, alpha=0.8)
         
-        plt.title("⚠️ Major Oil Price Change Points", fontsize=16, fontweight='bold')
+        plt.title("Major Oil Price Change Points", fontsize=16, fontweight='bold')
         plt.xlabel("Year", fontsize=14)
         plt.ylabel("Price (USD)", fontsize=14)
 
@@ -103,7 +103,7 @@ class BrentOilEDA:
 
         plt.figure(figsize=(12, 6))
         sns.heatmap(monthly_heatmap, cmap="coolwarm", annot=True, fmt=".1f", linewidths=0.5)
-        plt.title("🔥 Monthly Oil Price Trends (Heatmap)")
+        plt.title("Monthly Oil Price Trends (Heatmap)")
         plt.xlabel("Month")
         plt.ylabel("Year")
         plt.show()
@@ -124,7 +124,7 @@ class BrentOilEDA:
         for event, date in event_dates.items():
             plt.axvline(pd.to_datetime(date), color='red', linestyle='dashed', label=event)
 
-        plt.title("📌 Oil Price Trends Around Key Events")
+        plt.title("Oil Price Trends Around Key Events")
         plt.xlabel("Year")
         plt.ylabel("Price (USD)")
         plt.legend()
@@ -133,7 +133,7 @@ class BrentOilEDA:
 
 # Example Usage
 if __name__ == "__main__":
-    eda = BrentOilEDA("/home/nahomnadew/Desktop/10x/week10/Brent_oil/Data/Data/cleaned_BrentOilPrices.csv")
+    eda = BrentOilEDA("Data/cleaned_BrentOilPrices.csv")
     eda.load_data()
     eda.monthly_average_price()
     eda.price_volatility()
